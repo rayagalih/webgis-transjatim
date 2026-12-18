@@ -180,8 +180,67 @@
     // MEMUAT GOOGLE SHEETS
     // =======================================
 
-    async function loadGallery() {
 
+    const cacheKey = "transjatim.gallery.v1:" + API_URL;
+    const backupURL = new URL("../data/dokumentasi.json", document.currentScript?.src || new URL("js/gallery.js", document.baseURI));
+    const notice = document.createElement("div");
+    notice.setAttribute("role", "status");
+    notice.style.cssText = "font-size:14px;color:#175067;margin:8px 0";
+    result.after(notice);
+    let busy = false;
+
+    function parseGallery(json) {
+        if (json?.success !== true || !Array.isArray(json.data)) throw Error("Respons galeri tidak valid");
+        const data = json.data.filter(x => x?.id && safeURL(x.media)).map(x =>
+            Object.fromEntries(["id","idHalte","namaHalte","jenisMedia","kategori","judul","tanggal","media","thumbnail","preview","deskripsi"].map(k => [k,String(x[k] ?? "")]))
+        );
+        if (!data.length) throw Error("Tidak ada media valid");
+        return {success:true, savedAt: Number(json.savedAt) || 0, data};
+    }
+
+    async function requestGallery(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms);
+        try {
+            const r = await fetch(url, {cache:"no-store", signal:ctrl.signal});
+            if (!r.ok) throw Object.assign(Error("HTTP " + r.status), {status:r.status});
+            return parseGallery(await r.json());
+        } finally { clearTimeout(timer); }
+    }
+
+    async function getGallery() {
+        let cached, backup;
+        try {
+            cached = parseGallery(JSON.parse(localStorage.getItem(cacheKey)));
+        } catch {}
+        for (let n=0; n<4; n++) {
+            if (n) {
+                result.textContent = "Mencoba kembali (" + n + "/3)…";
+                await new Promise(done => setTimeout(done, 1000 * 2 ** (n-1)));
+            }
+            try {
+                const live = await requestGallery(API_URL, 12000);
+                live.savedAt = Date.now();
+                try { localStorage.setItem(cacheKey, JSON.stringify(live)); } catch {}
+                return {payload:live, source:"live"};
+            } catch (e) {
+                console.warn("Galeri gagal mengambil data", e);
+                if (!n) {
+                    try { backup = await requestGallery(backupURL, 5000); } catch(e) { console.warn("Cadangan tidak tersedia", e); }
+                    if (cached && (!backup || cached.savedAt >= backup.savedAt)) return {payload:cached, source:"cache browser"};
+                    if (backup) return {payload:backup, source:"cadangan JSON"};
+                    
+                }
+                if ( [400,401,403,404,429].includes(e.status)) break;
+            }
+        }
+        throw Error("Semua sumber galeri gagal");
+    }
+
+    async function loadGallery() {
+        if (busy) return;
+        busy = true;
+        notice.replaceChildren();
         loading.hidden = false;
 
         empty.hidden = true;
@@ -195,92 +254,30 @@
         result.textContent =
             "Memuat dokumentasi...";
 
-        const controller =
-            new AbortController();
-
-        const timeout = setTimeout(
-
-            () => controller.abort(),
-
-            30000
-
-        );
 
         try {
-
-            const response = await fetch(
-
-                API_URL,
-
-                {
-
-                    method: "GET",
-
-                    cache: "no-store",
-
-                    signal: controller.signal
-
-                }
-
-            );
-
-            if (!response.ok) {
-
-                throw new Error(
-
-                    "HTTP " + response.status
-
-                );
-
+            const {payload,source} = await getGallery();
+            if (source !== "live") {
+                notice.textContent = "Menampilkan data dari " + source +
+                    (payload.savedAt ? " (" + new Date(payload.savedAt).toLocaleString("id-ID") + ")" : "") + ". ";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Coba data terbaru";
+                btn.onclick = loadGallery;
+                notice.append(btn);
+            } else if (new URLSearchParams(location.search).get("cadangan") === "1") {
+                const link = document.createElement("a");
+                link.download = "dokumentasi.json";
+                link.textContent = "Unduh dokumentasi.json (" + payload.data.length + " media)";
+                link.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+                notice.append(link);
             }
-
-            const json = await response.json();
-
-            if (
-
-                json.success !== true ||
-
-                !Array.isArray(json.data)
-
-            ) {
-
-                throw new Error(
-
-                    json.message ||
-                    "Format database tidak sesuai."
-
-                );
-
+            allMedia = payload.data.slice();
+            for (let i=allMedia.length-1; i>0; i--) {
+                const j = Math.floor(Math.random()*(i+1));
+                [allMedia[i],allMedia[j]] = [allMedia[j],allMedia[i]];
             }
-
-            allMedia = json.data.filter(
-
-                item =>
-
-                    item &&
-
-                    item.id &&
-
-                    safeURL(item.media)
-
-            );
-
-            console.log(
-
-                "Database dokumentasi berhasil dimuat:",
-
-                allMedia.length
-
-            );
-
-// Mengacak urutan dokumentasi
-for (let i = allMedia.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [allMedia[i], allMedia[j]] =
-    [allMedia[j], allMedia[i]];
-}
-
+            console.log("Galeri", source, allMedia.length);
            updateStatistics();
 
 createCategoryOptions();
@@ -360,7 +357,7 @@ if (
 
         } finally {
 
-            clearTimeout(timeout);
+            busy = false;
 
             loading.hidden = true;
 
@@ -1390,14 +1387,3 @@ if (observationGalleryBtn && halteMapLink) {
     loadGallery();
 
 })();
-function shuffleGallery(data) {
-    const result = [...data];
-
-    for (let i = result.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [result[i], result[j]] = [result[j], result[i]];
-    }
-
-    return result;
-}

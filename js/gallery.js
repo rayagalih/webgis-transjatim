@@ -273,6 +273,14 @@
 
             );
 
+// Mengacak urutan dokumentasi
+for (let i = allMedia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [allMedia[i], allMedia[j]] =
+    [allMedia[j], allMedia[i]];
+}
+
            updateStatistics();
 
 createCategoryOptions();
@@ -1382,3 +1390,14 @@ if (observationGalleryBtn && halteMapLink) {
     loadGallery();
 
 })();
+function shuffleGallery(data) {
+    const result = [...data];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}

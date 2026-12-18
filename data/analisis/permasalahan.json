@@ -1,0 +1,27 @@
+[
+    {
+        "id": "OBS_01",
+        "lokasi": "Halte Tanggulangin",
+        "masalah": "Belum tersedia fasilitas aksesibilitas berupa guiding block dan ramp.",
+        "penyebab": "Keterbatasan fasilitas pendukung kelompok rentan.",
+        "dampak": "Menyulitkan penyandang disabilitas dalam mengakses halte.",
+        "rekomendasi": "Penyediaan guiding block dan ramp yang sesuai standar aksesibilitas."
+    
+    },
+    {
+        "id": "OBS_02",
+        "lokasi": "Halte Medaeng",
+        "masalah": "Tidak tersedia tempat duduk, pedestrian terhubung, dan penyeberangan. Kondisi konstruksi halte juga mulai berkarat.",
+        "penyebab": "Keterbatasan fasilitas serta pemeliharaan halte yang belum optimal.",
+        "dampak": "Mengurangi kenyamanan dan keamanan penumpang selama menunggu maupun mengakses halte.",
+        "rekomendasi": "Penambahan fasilitas tempat duduk, perbaikan konstruksi, serta penyediaan akses pedestrian dan penyeberangan."
+    },
+    {
+        "id": "OBS_03",
+        "lokasi": "Halte UMG 1",
+        "masalah": "Belum tersedia papan informasi dan guiding block.",
+        "penyebab": "Keterbatasan fasilitas informasi dan aksesibilitas.",
+        "dampak": "Menyulitkan penumpang memperoleh informasi layanan serta membatasi akses kelompok rentan.",
+        "rekomendasi": "Penyediaan papan informasi dan guiding block."
+    }
+]

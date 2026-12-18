@@ -1,0 +1,172 @@
+/* =====================================
+   POPUP ATRIBUT WEBGIS TRANS JATIM
+===================================== */
+
+.tj-attribute-popup .leaflet-popup-content-wrapper {
+    border-radius: 18px;
+    padding: 2px;
+    box-shadow: 0 12px 35px rgba(8,31,51,0.20);
+}
+
+.tj-attribute-popup .leaflet-popup-content {
+    margin: 18px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    line-height: 1.5;
+}
+
+.tj-info-popup {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tj-info-category {
+    display: inline-block;
+    background: #eaf3ff;
+    color: #1677ff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+.tj-info-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #102a43;
+    margin: 0 0 5px;
+    line-height: 1.4;
+}
+
+.tj-info-popup .tj-info-layer {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0 0 14px;
+}
+
+.tj-attribute-wrapper {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    scrollbar-width: thin;
+}
+
+.tj-attribute-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tj-attribute-table th,
+.tj-attribute-table td {
+    padding: 10px;
+    font-size: 11px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.tj-attribute-table th {
+    width: 40%;
+    background: #f1f5f9;
+    color: #102a43;
+    font-weight: 700;
+}
+
+.tj-attribute-table td {
+    background: #ffffff;
+    color: #475569;
+}
+
+.tj-attribute-table tr:last-child th,
+.tj-attribute-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tj-object-count {
+    display: block;
+    color: #1677ff;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.tj-object-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dbe4ee;
+    border-radius: 9px;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 12px;
+    color: #102a43;
+    margin-bottom: 14px;
+}
+
+.tj-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tj-popup-button,
+.tj-info-popup a.tj-popup-gallery {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px;
+    text-align: center;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tj-popup-button {
+    background: #eaf3ff;
+    color: #1677ff;
+}
+
+.tj-info-popup a.tj-popup-gallery {
+    background: #1677ff;
+    color: white;
+}
+
+.tj-popup-button:hover {
+    background: #dbeafe;
+}
+
+.tj-info-popup a.tj-popup-gallery:hover {
+    background: #075ed5;
+}
+
+.tj-popup-coordinate {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+
+    .tj-attribute-wrapper {
+        max-height: 190px;
+    }
+
+    .tj-info-title {
+        font-size: 16px;
+    }
+
+    .tj-attribute-popup .leaflet-popup-content {
+        margin: 14px;
+    }
+
+}

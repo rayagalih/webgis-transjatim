@@ -1,0 +1,811 @@
+/* =================================
+   MODAL TAMBAH LAYER
+================================= */
+
+.upload-modal {
+
+    width: min(480px, 92vw);
+
+    max-height: 90dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    color: #102a43;
+
+    font-family: inherit;
+
+    overflow-y: auto;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+
+}
+
+.upload-modal[open] {
+
+    animation: uploadFade 0.3s ease;
+
+}
+
+.upload-modal::backdrop {
+
+    background: rgba(6,27,46,0.55);
+
+    backdrop-filter: blur(5px);
+
+}
+
+@keyframes uploadFade {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* HEADER */
+
+.upload-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 23px 26px;
+
+    border-bottom: 1px solid #e8edf3;
+
+}
+
+.upload-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+.upload-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #e8f1ff;
+
+    color: #1677ff;
+
+    border-radius: 14px;
+
+}
+
+.upload-title h3 {
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+}
+
+.upload-title p {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+    margin-top: 5px;
+
+}
+
+.upload-close {
+
+    width: 35px;
+
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f1f5f9;
+
+    border-radius: 10px;
+
+    color: #64748b;
+
+}
+
+.upload-close:hover {
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+}
+
+
+/* BODY */
+
+.upload-body {
+
+    padding: 25px;
+
+}
+
+
+/* DROPZONE */
+
+.upload-dropzone {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 28px 15px;
+
+    border: 2px dashed #b9d4fa;
+
+    border-radius: 16px;
+
+    background: #f6faff;
+
+    transition: 0.25s;
+
+}
+
+.upload-dropzone.dragover {
+
+    border-color: #1677ff;
+
+    background: #e5f0ff;
+
+}
+
+.upload-dropzone > svg {
+
+    width: 48px;
+
+    height: 48px;
+
+    color: #1677ff;
+
+    stroke-width: 1.5;
+
+    margin-bottom: 15px;
+
+}
+
+.upload-dropzone h4 {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+}
+
+.upload-dropzone p {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+    margin-top: 8px;
+
+}
+
+.browse-button {
+
+    margin-top: 16px;
+
+    background: #1677ff;
+
+    color: #ffffff;
+
+    padding: 11px 23px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: 0.2s;
+
+}
+
+.browse-button:hover {
+
+    background: #075fd9;
+
+}
+
+.upload-format {
+
+    color: #788ba1;
+
+    font-size: 11px;
+
+    margin-top: 16px;
+
+}
+
+
+/* INFORMASI FILE */
+
+.selected-file {
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    background: #ecfdf5;
+
+    border: 1px solid #bbf7d0;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    margin-top: 18px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.selected-file[hidden] {
+
+    display: none;
+
+}
+
+.selected-file svg {
+
+    color: #16a34a;
+
+    flex-shrink: 0;
+
+}
+
+.selected-file strong {
+
+    font-size: 13px;
+
+    color: #166534;
+
+}
+
+.selected-file p {
+
+    margin-top: 4px;
+
+    font-size: 11px;
+
+    color: #64748b;
+
+}
+
+
+/* FORM */
+
+.upload-form {
+
+    margin-top: 20px;
+
+}
+
+.upload-form label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+    margin-bottom: 9px;
+
+}
+
+.upload-form input[type="text"] {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #dce5ef;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+}
+
+.upload-form input[type="text"]:focus {
+
+    border-color: #1677ff;
+
+}
+
+.color-container {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.color-container input {
+
+    width: 50px;
+
+    height: 38px;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+}
+
+.color-container span {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #64748b;
+
+}
+
+
+/* PETUNJUK */
+
+.upload-notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    margin-top: 20px;
+
+    background: #eff6ff;
+
+    border-radius: 12px;
+
+    color: #2563eb;
+
+}
+
+.upload-notice svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+}
+
+.upload-notice p {
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+#uploadMessage {
+
+    font-size: 12px;
+
+    margin-top: 12px;
+
+    color: #dc2626;
+
+}
+
+
+/* FOOTER */
+
+.upload-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding: 18px 25px;
+
+    border-top: 1px solid #e8edf3;
+
+}
+
+.cancel-upload {
+
+    padding: 13px 22px;
+
+    border-radius: 11px;
+
+    background: #f1f5f9;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.confirm-upload {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 20px;
+
+    border-radius: 11px;
+
+    background: #1677ff;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.confirm-upload:hover {
+
+    background: #075fd9;
+
+}
+
+.confirm-upload:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+.confirm-upload svg {
+
+    width: 18px;
+
+    height: 18px;
+
+}/* =================================
+   DAFTAR LAYER SPASIAL
+================================= */
+
+.spatial-layer-card {
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    border: 1px solid #e2e8f0;
+
+    background: #ffffff;
+
+    border-radius: 13px;
+
+    transition: 0.25s;
+
+}
+
+.spatial-layer-card:hover {
+
+    border-color: #a5c8ff;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+
+}
+
+.spatial-layer-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+.spatial-layer-header strong {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #102a43;
+
+    overflow-wrap: anywhere;
+
+}
+
+.spatial-layer-header input {
+
+    width: 16px;
+
+    height: 16px;
+
+    accent-color: #1677ff;
+
+    cursor: pointer;
+
+}
+
+.layer-symbol {
+
+    width: 15px;
+
+    height: 15px;
+
+    min-width: 15px;
+
+    border-radius: 4px;
+
+}
+
+.spatial-layer-card p {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #64748b;
+
+    margin-bottom: 8px;
+
+}
+
+.spatial-layer-card input[type="range"] {
+
+    width: 100%;
+
+    accent-color: #1677ff;
+
+    cursor: pointer;
+
+}
+
+.layer-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 13px;
+
+}
+
+.layer-actions button {
+
+    flex: 1;
+
+    background: #e8f1ff;
+
+    color: #1677ff;
+
+    padding: 9px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: 0.2s;
+
+}
+
+.layer-actions button:hover {
+
+    background: #1677ff;
+
+    color: #ffffff;
+
+}
+
+.layer-actions .delete-layer {
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+}
+
+.layer-actions .delete-layer:hover {
+
+    background: #dc2626;
+
+    color: #ffffff;
+
+}
+
+
+/* POPUP ATRIBUT */
+
+.attribute-popup {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+
+}
+
+.attribute-popup td {
+
+    padding: 9px;
+
+    border-bottom: 1px solid #e5eaf0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.attribute-popup td:first-child {
+
+    font-weight: 700;
+
+    background: #f1f5f9;
+
+    color: #102a43;
+
+}
+
+.leaflet-popup-content-wrapper {
+
+    border-radius: 16px;
+
+}
+
+.leaflet-popup-content {
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+
+}/* =================================
+   PENYESUAIAN MODAL UPLOAD
+================================= */
+
+.upload-modal {
+
+    width: min(470px, 92vw);
+
+    max-height: 88dvh;
+
+    overflow: hidden;
+
+}
+
+.upload-modal[open] {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.upload-header {
+
+    padding: 18px 22px;
+
+    flex-shrink: 0;
+
+}
+
+.upload-body {
+
+    padding: 18px 22px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbd5e1 transparent;
+
+}
+
+.upload-dropzone {
+
+    padding: 20px 15px;
+
+}
+
+.upload-dropzone > svg {
+
+    width: 38px;
+
+    height: 38px;
+
+    margin-bottom: 10px;
+
+}
+
+.upload-form {
+
+    margin-top: 15px;
+
+}
+
+.upload-notice {
+
+    margin-top: 14px;
+
+    padding: 12px;
+
+}
+
+.upload-footer {
+
+    flex-shrink: 0;
+
+    padding: 15px 22px;
+
+    background: #ffffff;
+
+}
+
+#uploadMessage:empty {
+
+    display: none;
+
+}

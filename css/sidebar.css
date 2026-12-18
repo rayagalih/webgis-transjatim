@@ -1,0 +1,447 @@
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    background: var(--primary);
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1000;
+
+    overflow: hidden;
+
+    transition: width 0.3s ease;
+
+}
+
+.sidebar.expanded {
+
+    width: var(--sidebar-open);
+
+}
+
+
+/* LOGO SIDEBAR */
+
+.sidebar-logo {
+
+    height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    gap: 16px;
+
+    flex-shrink: 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+
+}
+
+.logo-icon {
+
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    background: var(--orange);
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+}
+
+.logo-icon svg {
+
+    width: 26px;
+    height: 26px;
+
+}
+
+.logo-text {
+
+    font-size: 19px;
+    color: white;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transition: 0.2s;
+
+}
+
+
+/* DAFTAR MENU */
+
+.sidebar-menu {
+
+    flex: 1;
+
+    padding: 20px 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #34516b transparent;
+
+}
+
+.menu-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+    min-height: 54px;
+
+    padding: 0 16px;
+
+    border-radius: 13px;
+
+    color: #a9bfd3;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    transition: background 0.25s, color 0.25s;
+
+}
+
+.menu-item svg {
+
+    min-width: 24px;
+
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 1.8;
+
+}
+
+.menu-item span {
+
+    opacity: 0;
+
+    transition: opacity 0.2s;
+
+}
+
+.sidebar.expanded .menu-item span,
+.sidebar.expanded .logo-text {
+
+    opacity: 1;
+
+}
+
+.menu-item:hover {
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+}
+
+.menu-item.active {
+
+    background: var(--blue);
+
+    color: white;
+
+    box-shadow: 0 5px 16px rgba(22,119,255,0.25);
+
+}
+
+.menu-divider {
+
+    height: 1px;
+
+    background: rgba(255,255,255,0.12);
+
+    margin: 8px 5px;
+
+    flex-shrink: 0;
+
+}
+
+.sidebar-bottom {
+
+    padding: 15px 12px;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+}/* SIDEBAR COMPACT */
+
+.sidebar-menu {
+
+    padding: 14px 12px;
+
+    gap: 5px;
+
+}
+
+.menu-item {
+
+    min-height: 46px;
+
+    border-radius: 12px;
+
+}
+
+.menu-item svg {
+
+    width: 22px;
+
+    height: 22px;
+
+    min-width: 22px;
+
+}
+
+.menu-divider {
+
+    margin: 5px 6px;
+
+}
+
+.sidebar-bottom {
+
+    padding: 10px 12px;
+
+}/* ======================================
+   SIDEBAR ENHANCEMENT
+====================================== */
+
+.sidebar {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.sidebar .menu-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    flex-shrink: 0;
+    gap: 16px;
+    color: #a9bfd3;
+    text-decoration: none;
+    position: relative;
+    cursor: pointer;
+}
+
+.sidebar .menu-item svg {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    stroke-width: 1.8;
+}
+
+.sidebar .menu-item span {
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar .menu-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .menu-item.active {
+    color: #ffffff;
+    background: #1677ff;
+    box-shadow: 0 5px 16px
+        rgba(22, 119, 255, 0.25);
+}
+
+.sidebar .menu-item:focus-visible {
+    outline: 2px solid #ff9b46;
+    outline-offset: -2px;
+}
+
+.sidebar .sidebar-menu {
+    scrollbar-width: thin;
+    scrollbar-color: #34516b transparent;
+}
+
+.sidebar .sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar .sidebar-menu::-webkit-scrollbar-thumb {
+    background: #34516b;
+    border-radius: 20px;
+}
+
+.sidebar .sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ======================================
+   SMOOTH SCROLL
+====================================== */
+
+html:has(#sidebarBackdrop) {
+    scroll-behavior: smooth;
+}
+
+#beranda,
+#kajian,
+#halte,
+#dokumentasi,
+#tentang {
+    scroll-margin-top:
+        calc(var(--header-height, 80px) + 24px);
+}
+
+/* ======================================
+   BACKDROP
+====================================== */
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 20, 36, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+.sidebar-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ======================================
+   PENGATURAN ANIMASI
+====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:has(#sidebarBackdrop) {
+        scroll-behavior: auto;
+    }
+
+    .sidebar,
+    .sidebar-backdrop,
+    .sidebar .menu-item {
+        transition: none;
+    }
+
+}/* ======================================
+   RESPONSIVE SIDEBAR BERANDA
+====================================== */
+
+@media (max-width: 768px) {
+
+    body:has(#sidebarBackdrop) #sidebar {
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        display: flex;
+
+        width: min(290px, 85vw);
+
+        height: 100dvh;
+
+        transform: translateX(-105%);
+
+        transition: transform 0.3s ease;
+
+        z-index: 1001;
+
+        box-shadow: none;
+
+    }
+
+    body:has(#sidebarBackdrop) #sidebar.expanded {
+
+        transform: translateX(0);
+
+        box-shadow: 12px 0 40px
+            rgba(0, 0, 0, 0.2);
+
+    }
+
+    body:has(#sidebarBackdrop) #sidebar .menu-item span,
+    body:has(#sidebarBackdrop) #sidebar .logo-text {
+
+        opacity: 1;
+
+    }
+
+    body:has(#sidebarBackdrop) #mainWrapper,
+    body:has(#sidebarBackdrop) #mainWrapper.expanded {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        min-width: 0;
+
+    }
+
+    body:has(#sidebarBackdrop) #toggleSidebar {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        min-width: 42px;
+
+        min-height: 42px;
+
+    }
+
+    body.sidebar-mobile-open {
+
+        overflow: hidden;
+
+    }
+
+}

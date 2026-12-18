@@ -1,0 +1,183 @@
+.analysis-toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 48px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: none;
+    background: #1677ff;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 13px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #1677ff40;
+}
+
+.analysis-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.analysis-panel {
+    position: fixed;
+    top: 95px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 130px);
+    background: white;
+    z-index: 1100;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px #102a4330;
+    overflow-y: auto;
+    color: #102a43;
+}
+
+.analysis-panel[hidden] {
+    display: none !important;
+}
+
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.analysis-header small {
+    color: #1677ff;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.analysis-header h3 {
+    margin: 6px 0 0;
+    font-size: 21px;
+}
+
+.analysis-header button {
+    border: none;
+    background: #f1f5f9;
+    padding: 7px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.analysis-tabs {
+    display: flex;
+    gap: 5px;
+    margin: 15px;
+    padding: 5px;
+    background: #f1f5f9;
+    border-radius: 12px;
+}
+
+.analysis-tabs button {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 9px;
+}
+
+.analysis-tabs button.active {
+    background: #1677ff;
+    color: white;
+}
+
+#analysisContent {
+    padding: 0 18px 20px;
+}
+
+.analysis-card {
+    border: 1px solid #e2e8f0;
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 15px;
+}
+
+.analysis-card h4 {
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.analysis-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #475569;
+    margin: 7px 0;
+}
+
+.analysis-bar {
+    height: 9px;
+    background: #e8eff8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+}
+
+.analysis-bar div {
+    height: 100%;
+    background: linear-gradient(90deg, #1677ff, #38bdf8);
+    border-radius: 10px;
+}
+
+.analysis-link {
+    display: block;
+    padding: 10px;
+    margin-top: 12px;
+    background: #eff6ff;
+    border-radius: 9px;
+    color: #1677ff;
+    font-size: 12px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .analysis-panel {
+        top: auto;
+        bottom: 15px;
+        right: 15px;
+        width: calc(100vw - 30px);
+        max-height: 72dvh;
+    }
+
+    .analysis-toggle {
+        right: 14px;
+        bottom: 55px;
+        padding: 13px;
+    }
+
+    .analysis-toggle span {
+        display: none;
+    }
+}
+#analysisPanel {display:flex;flex-direction:column;overflow:hidden}
+#analysisContent {overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.analysis-header,.analysis-tabs {flex:none}
+.analysis-header h3 {font-size:18px}
+.analysis-card img {width:100%;max-height:200px;object-fit:cover;border-radius:10px}
+@media(max-width:480px){
+ .analysis-tabs {margin:8px;gap:2px}
+ .analysis-tabs button {min-width:0;padding:10px 1px;font-size:10px}
+ .analysis-header {padding:12px}
+ .analysis-header h3 {font-size:16px}
+}
+@media(max-height:450px){
+ #analysisPanel {top:8px;bottom:8px;max-height:none;overflow:auto}
+ #analysisContent {overflow:visible}
+}

@@ -1,0 +1,163 @@
+/* PENGATURAN HALAMAN WEBGIS */
+
+.webgis-page {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.webgis-page .main-wrapper {
+    height: 100vh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.webgis-page .topbar {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1100;
+}
+
+/* AREA PETA */
+
+.map-workspace {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* INFORMASI KORIDOR */
+
+.map-title-card {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 23px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(10,35,60,0.15);
+}
+
+.map-title-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0e5;
+    color: #f97316;
+    border-radius: 13px;
+}
+
+.map-title-card h3 {
+    font-size: 16px;
+    color: #102a43;
+    margin-bottom: 5px;
+}
+
+.map-title-card p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* KOORDINAT */
+
+.coordinate-box {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #061b2e;
+    color: white;
+    border-radius: 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.coordinate-box svg {
+    width: 17px;
+    height: 17px;
+    color: #75b5ff;
+}
+
+.coordinate-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.3);
+}
+
+/* FULLSCREEN */
+
+.map-workspace:fullscreen {
+    width: 100vw;
+    height: 100vh;
+}.leaflet-popup-content-wrapper {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, .18);
+}
+
+.leaflet-popup-content {
+    margin: 18px;
+    overflow-wrap: anywhere;
+}
+
+.leaflet-popup-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaflet-popup-content td,
+.leaflet-popup-content th {
+    padding: 9px;
+    font-size: 12px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.leaflet-popup-content tr {
+    border-bottom: 1px solid #edf2f7;
+}
+
+.leaflet-popup-content td:first-child {
+    font-weight: 600;
+    color: #102a43;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    color: #64748b;
+    font-size: 22px;
+    top: 5px;
+    right: 5px;
+}
+
+@media (max-width: 600px) {
+    .leaflet-popup-content {
+        max-width: 70vw;
+        margin: 14px;
+    }
+}

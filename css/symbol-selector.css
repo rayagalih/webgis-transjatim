@@ -1,0 +1,369 @@
+/* ========================================
+   PREVIEW SYMBOL LIBRARY
+======================================== */
+
+.library-preview {
+
+    width: 440px;
+    max-width: 90vw;
+    max-height: 85vh;
+
+    margin: auto;
+    padding: 26px;
+
+    border: none;
+    border-radius: 22px;
+
+    background: #ffffff;
+    color: #102a43;
+
+    font-family: inherit;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.18);
+
+}
+
+.library-preview::backdrop {
+
+    background: rgba(6, 25, 45, 0.5);
+
+    backdrop-filter: blur(5px);
+
+}
+
+.library-preview-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 6px;
+
+}
+
+.library-preview-header h3 {
+
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+}
+
+.library-preview-header button {
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 24px;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    cursor: pointer;
+
+}
+
+.library-preview-header button:hover {
+
+    background: #fee2e2;
+    color: #ef4444;
+
+}
+
+.library-preview p {
+
+    margin: 0 0 22px;
+
+    font-size: 13px;
+    color: #64748b;
+
+}
+
+.library-preview-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.library-preview-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+    padding: 13px 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    transition: 0.2s ease;
+
+}
+
+.library-preview-row:hover {
+
+    background: #eff6ff;
+    border-color: #1677ff;
+
+}
+
+.library-preview-row svg {
+
+    flex-shrink: 0;
+
+}
+
+.library-preview-row span {
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #243b53;
+
+}/* =======================================
+   SYMBOL LIBRARY SETTINGS
+======================================= */
+
+#librarySettings[hidden] {
+    display: none;
+}
+
+#librarySettings {
+    margin-bottom: 20px;
+}
+
+.library-info {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+    margin-bottom: 14px;
+
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+
+}
+
+.library-info svg {
+
+    width: 22px;
+    height: 22px;
+
+    color: #1677ff;
+    flex-shrink: 0;
+
+}
+
+.library-info strong {
+
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #174ea6;
+
+}
+
+.library-info p {
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: #64748b;
+
+    margin: 5px 0 0;
+
+}
+
+.match-symbol-btn {
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: #0f766e;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+.match-symbol-btn:hover {
+
+    background: #115e59;
+
+}
+
+.match-symbol-btn svg {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+
+/* DAFTAR PENCOCOKAN SIMBOL */
+
+#symbolMatchList {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    margin-top: 16px;
+
+}
+
+.symbol-match-card {
+
+    padding: 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+
+}
+
+.symbol-match-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin-bottom: 12px;
+
+}
+
+.symbol-match-name {
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #102a43;
+
+    overflow-wrap: anywhere;
+
+}
+
+.symbol-match-status {
+
+    font-size: 10px;
+    font-weight: 600;
+
+    padding: 5px 8px;
+
+    border-radius: 20px;
+    white-space: nowrap;
+
+}
+
+.symbol-match-status.matched {
+
+    background: #dcfce7;
+    color: #15803d;
+
+}
+
+.symbol-match-status.unmatched {
+
+    background: #fff7ed;
+    color: #ea580c;
+
+}
+
+.symbol-match-controls {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.symbol-match-preview {
+
+    width: 72px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.symbol-match-preview svg {
+
+    width: 60px;
+    height: 30px;
+
+}
+
+.symbol-match-controls select {
+
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    height: 42px;
+
+    padding: 0 10px;
+
+    border: 1px solid #dbe3ec;
+    border-radius: 9px;
+
+    background: white;
+
+    font-family: inherit;
+    font-size: 12px;
+    color: #334155;
+
+}
+
+.symbol-match-notice {
+
+    padding: 14px;
+
+    background: #fff7ed;
+    color: #c2410c;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}

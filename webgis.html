@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <link rel="stylesheet" href="css/analysis.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Peta Interaktif | Trans Jatim Koridor I</title>
+
+<!-- IDENTITAS PETA INTERAKTIF -->
+
+<meta name="description"
+      content="Peta interaktif persebaran halte, rute, infrastruktur transportasi, penggunaan lahan, dan hasil observasi pelayanan Trans Jatim Koridor I.">
+
+<meta name="author"
+      content="Kelompok 4 | Perencanaan Wilayah dan Kota FT UB">
+
+<meta name="theme-color"
+      content="#071e32">
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- LEAFLET CSS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- LUCIDE ICON -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- WEBSITE CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/webgis.css">
+    <link rel="stylesheet" href="css/map-tools.css">
+    <link rel="stylesheet" href="css/map-panel.css">
+    <link rel="stylesheet" href="css/upload.css">
+    <link rel="stylesheet" href="css/symbology.css">
+    <link rel="stylesheet" href="css/legend.css">
+    <link rel="stylesheet" href="css/symbol-selector.css">
+
+    <!-- PUBLIC LAYER CSS -->
+
+<link rel="stylesheet"
+      href="css/public-layers.css">
+      <link rel="stylesheet"
+      href="css/popup.css">
+    
+<link rel="icon"
+      type="image/png"
+      href="assets/logo/logo-ub.png">
+
+      <link rel="stylesheet" href="css/responsive.css">
+
+<link rel="stylesheet" href="css/tema-peta.css">
+
+</head>
+
+<body class="webgis-page">
+
+    <!-- =================================
+         SIDEBAR
+    ================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <button id="closeMobileSidebar"
+        type="button"
+        aria-label="Tutup sidebar">
+    <i data-lucide="x"></i>
+</button>
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i data-lucide="bus-front"></i>
+            </div>
+
+            <span class="logo-text">
+                Trans Jatim
+            </span>
+
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html"
+               class="menu-item"
+               title="Beranda">
+
+                <i data-lucide="house"></i>
+                <span>Beranda</span>
+
+            </a>
+
+            <a href="webgis.html"
+               class="menu-item active"
+               title="Peta Interaktif">
+
+                <i data-lucide="map"></i>
+                <span>Peta Interaktif</span>
+
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <a href="webgis.html?menu=overview"
+               class="menu-item"
+               title="Corridor Overview">
+
+                <i data-lucide="route"></i>
+                <span>Corridor Overview</span>
+
+            </a>
+
+            <a href="webgis.html?menu=infrastructure"
+               class="menu-item"
+               title="Infrastructure Mapping">
+
+                <i data-lucide="bus-front"></i>
+                <span>Infrastructure Mapping</span>
+
+            </a>
+
+            <a href="webgis.html?menu=activity"
+               class="menu-item"
+               title="Transportation Activity">
+
+                <i data-lucide="users"></i>
+                <span>Transportation Activity</span>
+
+            </a>
+
+            <a href="webgis.html?menu=experience"
+               class="menu-item"
+               title="Passenger Experience">
+
+                <i data-lucide="chart-column"></i>
+                <span>Passenger Experience</span>
+
+            </a>
+
+            <a href="webgis.html?menu=landuse"
+               class="menu-item"
+               title="Land Use Mapping">
+
+                <i data-lucide="layers-3"></i>
+                <span>Land Use Mapping</span>
+
+            </a>
+
+            <a href="webgis.html?menu=problems"
+               class="menu-item"
+               title="Problems and Recommendations">
+
+                <i data-lucide="triangle-alert"></i>
+                <span>Problems &amp; Recommendations</span>
+
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <a href="index.html#halte"
+               class="menu-item"
+               title="Lokasi Observasi">
+
+                <i data-lucide="map-pin"></i>
+                <span>Lokasi Observasi</span>
+
+            </a>
+
+            <a href="index.html#tentang"
+               class="menu-item"
+               title="Tentang Kami">
+
+                <i data-lucide="info"></i>
+                <span>Tentang Kami</span>
+
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- =================================
+         KONTEN UTAMA
+    ================================= -->
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="toggle-btn"
+                        id="toggleSidebar"
+                        aria-label="Buka atau tutup sidebar"
+                        aria-expanded="false"
+                        aria-controls="sidebar">
+
+                    <i data-lucide="panel-left"></i>
+
+                </button>
+
+                <div class="header-divider"></div>
+
+                <div class="header-title">
+
+                    <h2>Trans Jatim</h2>
+
+                    <p>Peta Interaktif Koridor I</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGO INSTANSI -->
+
+            <div class="header-institution">
+
+                <img src="assets/logo/logo-ub.png"
+                     alt="Universitas Brawijaya"
+                     class="institution-logo">
+
+                <div class="institution-divider"></div>
+
+                <img src="assets/logo/logo-pwk.png"
+                     alt="PWK Universitas Brawijaya"
+                     class="institution-logo">
+
+            </div>
+
+
+            <!-- TOMBOL BERANDA -->
+
+            <div class="header-right">
+
+                <a href="index.html" class="btn-map">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Beranda</span>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             AREA PETA
+        ================================= -->
+
+        <main class="map-workspace" id="mapWorkspace">
+
+            <!-- PETA LEAFLET -->
+
+            <div id="map"></div>
+<!-- INFORMASI KORIDOR -->
+
+            <div class="map-title-card">
+
+                <div class="map-title-icon">
+
+                    <i data-lucide="bus-front"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Trans Jatim Koridor I</h3>
+
+                    <p>Gresik – Surabaya – Sidoarjo</p>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+     PANEL MANAJEMEN PETA
+================================= -->
+
+<div class="map-panel" id="mapPanel">
+
+    <!-- HEADER PANEL -->
+
+    <div class="panel-header">
+
+        <div class="panel-heading">
+
+            <i data-lucide="layers-3"></i>
+
+            <h3>Kontrol Peta</h3>
+
+        </div>
+
+        <button class="panel-close"
+                id="closePanel"
+                title="Sembunyikan panel">
+
+            <i data-lucide="chevron-left"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- TAB MENU -->
+
+    <div class="panel-tabs">
+
+        <button class="panel-tab active"
+                data-tab="layer">
+
+            <i data-lucide="layers-3"></i>
+
+            Layer
+
+        </button>
+
+        <button class="panel-tab"
+                data-tab="legend">
+
+            <i data-lucide="list"></i>
+
+            Legenda
+
+        </button>
+
+        <button class="panel-tab"
+                data-tab="basemap">
+
+            <i data-lucide="map"></i>
+
+            Basemap
+
+        </button>
+
+    </div>
+
+
+    <!-- ISI PANEL -->
+
+    <div class="panel-body">
+
+        <!-- TAB LAYER -->
+
+        <div class="tab-content active"
+             id="tab-layer">
+
+            <div class="layer-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="text"
+                       id="searchLayer"
+                       placeholder="Cari layer peta...">
+
+            </div>
+
+            <!-- DAFTAR LAYER -->
+
+            <div id="layerList">
+
+                <div class="empty-layer">
+
+                    <i data-lucide="layers-3"></i>
+
+                    <h4>Belum ada layer</h4>
+
+                    <p>
+
+                        Tambahkan data spasial untuk
+                        menampilkan informasi pada peta.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TAB LEGENDA -->
+
+<div class="tab-content" id="tab-legend">
+
+    <div id="legendList"></div>
+
+</div>
+
+
+        <!-- TAB BASEMAP -->
+
+<div class="tab-content" id="tab-basemap">
+
+    <div class="basemap-heading">
+
+        <h4>Pilih Peta Dasar</h4>
+
+        <p>
+            Sesuaikan tampilan peta berdasarkan
+            kebutuhan eksplorasi Anda.
+        </p>
+
+    </div>
+
+    <div id="basemapGallery"
+         class="basemap-gallery">
+
+    </div>
+
+    <div class="basemap-status">
+
+        <i data-lucide="circle-check"></i>
+
+        <div>
+
+            <p>Basemap aktif</p>
+
+            <strong id="activeBasemapName">
+                OpenStreetMap
+            </strong>
+
+        </div>
+
+    </div>
+
+    <p id="basemapMessage"
+       role="status"></p>
+
+</div>
+
+<!-- PENUTUP PANEL BODY -->
+
+</div>
+
+
+<!-- FOOTER PANEL -->
+
+<div class="panel-footer">
+
+    <span id="layerCount">
+        0 Layer Aktif
+    </span>
+
+    <button id="refreshLayers"
+            title="Perbarui tampilan">
+
+        <i data-lucide="refresh-cw"></i>
+
+    </button>
+
+</div>
+
+<!-- PENUTUP MAP PANEL -->
+
+</div>
+
+
+<!-- TOMBOL MEMBUKA PANEL -->
+
+<button class="open-panel-btn"
+        id="openPanel"
+        title="Buka kontrol peta">
+
+    <i data-lucide="layers-3"></i>
+
+</button>
+
+
+
+            <!-- TOOLBAR PETA -->
+
+            <div class="map-toolbar">
+
+                <button class="map-tool"
+                        id="zoomIn"
+                        title="Perbesar peta">
+
+                    <i data-lucide="plus"></i>
+
+                </button>
+
+                <button class="map-tool"
+                        id="zoomOut"
+                        title="Perkecil peta">
+
+                    <i data-lucide="minus"></i>
+
+                </button>
+
+                <div class="tool-divider"></div>
+
+                <button class="map-tool"
+                        id="homeMap"
+                        title="Kembali ke wilayah studi">
+
+                    <i data-lucide="house"></i>
+
+                </button>
+
+                <button class="map-tool"
+                        id="fullscreenMap"
+                        title="Layar penuh">
+
+                    <i data-lucide="maximize"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- INFORMASI KOORDINAT -->
+
+            <div class="coordinate-box">
+
+                <i data-lucide="crosshair"></i>
+
+                <span id="coordinates">
+
+                    Arahkan kursor ke peta
+
+                </span>
+
+                <div class="coordinate-divider"></div>
+
+                <span id="zoomLevel">
+
+                    Zoom 10
+
+                </span>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <button id="analysisToggle" aria-label="Hasil Kajian"
+        class="analysis-toggle"
+        type="button"
+        aria-controls="analysisPanel"
+        aria-expanded="false">
+
+    <i data-lucide="chart-column"></i>
+    <span>Hasil Kajian</span>
+
+</button>
+
+<aside id="analysisPanel" aria-labelledby="kajianTitle"
+       class="analysis-panel"
+       hidden>
+
+    <div class="analysis-header">
+
+        <div>
+            <small>TRANS JATIM KORIDOR I</small>
+            <h3 id="kajianTitle">Hasil Kajian</h3>
+        </div>
+
+        <button id="analysisClose"
+                type="button"
+                aria-label="Tutup hasil kajian">
+            <i data-lucide="x"></i>
+        </button>
+
+    </div>
+
+    <div class="analysis-tabs">
+
+        <button data-analysis="observasi">
+            Observasi
+        </button>
+
+        <button data-analysis="penumpang">
+            Penumpang
+        </button>
+
+        <button data-analysis="permasalahan">
+            Permasalahan
+        </button>
+
+    </div>
+
+    <div id="analysisContent" aria-live="polite"></div>
+
+</aside>
+
+    <!-- =====================================
+     JAVASCRIPT WEBGIS TRANS JATIM
+====================================== -->
+
+<!-- LIBRARY -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/shpjs@6.2.0/dist/shp.js"></script>
+
+
+<!-- NAVIGASI -->
+
+<script src="js/sidebar.js"></script>
+
+
+<!-- SISTEM PETA -->
+
+<script src="js/map.js"></script>
+
+<script src="js/map-tools.js"></script>
+
+<script src="js/map-panel.js"></script>
+
+<script src="js/basemap.js"></script>
+
+
+<!-- DATABASE DAN SIMBOLOGI -->
+
+<script src="js/layer-config.js"></script>
+
+<script src="js/public-symbology.js"></script>
+
+<script src="js/layer-loader.js"></script>
+
+
+<!-- FITUR INTERAKTIF -->
+
+<script src="js/popup.js"></script>
+
+<script src="js/public-layer-tools.js"></script>
+
+<script src="js/halte-search.js"></script>
+
+<script src="js/charts.js"></script>
+
+
+<!-- AKTIVASI IKON -->
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+<script src="js/public-legend.js"></script>
+
+<script src="js/analysis.js"></script>
+
+</body>
+</html>

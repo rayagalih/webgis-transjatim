@@ -1,0 +1,30 @@
+{
+    "responden": 15,
+    "skalaMaksimum": 5,
+    "indikator": [
+        {
+            "nama": "Kenyamanan",
+            "nilai": 3
+        },
+        {
+            "nama": "Keamanan",
+            "nilai": 3
+        },
+        {
+            "nama": "Ketepatan waktu",
+            "nilai": 4
+        },
+        {
+            "nama": "Keterjangkauan tarif",
+            "nilai": 5
+        },
+        {
+            "nama": "Kemudahan akses",
+            "nilai": 4
+        },
+        {
+            "nama": "Kualitas pelayanan",
+            "nilai": 4
+        }
+    ]
+}

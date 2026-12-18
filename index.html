@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trans Jatim Koridor I | WebGIS Kelompok 4 PWK UB</title>
+
+    <!-- IDENTITAS WEBSITE -->
+
+<meta name="description"
+      content="WebGIS interaktif kajian pelayanan Trans Jatim Koridor I yang menghubungkan Kabupaten Gresik, Kota Surabaya, dan Kabupaten Sidoarjo.">
+
+<meta name="author"
+      content="Kelompok 4 | Perencanaan Wilayah dan Kota FT UB">
+
+<meta name="theme-color"
+      content="#071e32">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- LUCIDE ICONS -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+<!-- GALLERY CSS -->
+
+<link rel="stylesheet" href="css/gallery.css">
+
+<!-- TEAM CSS -->
+
+<link rel="stylesheet" href="css/team.css">
+
+<!-- FAVICON -->
+
+<link rel="icon"
+      type="image/png"
+      href="assets/logo/logo-ub.png">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i data-lucide="bus-front"></i>
+            </div>
+
+            <span class="logo-text">
+                Trans Jatim
+            </span>
+
+        </div>
+
+        <!-- ============================
+     MENU NAVIGASI SIDEBAR
+============================= -->
+
+<nav class="sidebar-menu"
+     aria-label="Navigasi utama">
+
+    <!-- BERANDA -->
+
+    <a href="#beranda"
+       class="menu-item active"
+       title="Beranda"
+       aria-current="location">
+
+        <i data-lucide="house"></i>
+        <span>Beranda</span>
+
+    </a>
+
+    <!-- PETA INTERAKTIF -->
+
+    <a href="webgis.html"
+       class="menu-item"
+       title="Peta Interaktif">
+
+        <i data-lucide="map"></i>
+        <span>Peta Interaktif</span>
+
+    </a>
+
+    <div class="menu-divider"></div>
+
+    <!-- GAMBARAN KORIDOR -->
+
+    <a href="webgis.html?menu=overview"
+       class="menu-item"
+       title="Gambaran Koridor">
+
+        <i data-lucide="route"></i>
+        <span>Gambaran Koridor</span>
+
+    </a>
+
+    <!-- INFRASTRUKTUR -->
+
+    <a href="webgis.html?menu=infrastructure"
+       class="menu-item"
+       title="Infrastruktur Transportasi">
+
+        <i data-lucide="bus-front"></i>
+        <span>Infrastruktur</span>
+
+    </a>
+
+    <!-- AKTIVITAS -->
+
+    <a href="webgis.html?menu=activity"
+       class="menu-item"
+       title="Aktivitas Transportasi">
+
+        <i data-lucide="users"></i>
+        <span>Aktivitas Transportasi</span>
+
+    </a>
+
+    <!-- PENGALAMAN PENUMPANG -->
+
+    <a href="webgis.html?menu=experience"
+       class="menu-item"
+       title="Pengalaman Penumpang">
+
+        <i data-lucide="chart-column"></i>
+        <span>Pengalaman Penumpang</span>
+
+    </a>
+
+    <!-- PENGGUNAAN LAHAN -->
+
+    <a href="webgis.html?menu=landuse"
+       class="menu-item"
+       title="Penggunaan Lahan">
+
+        <i data-lucide="layers-3"></i>
+        <span>Penggunaan Lahan</span>
+
+    </a>
+
+    <!-- PERMASALAHAN -->
+
+    <a href="webgis.html?menu=problems"
+       class="menu-item"
+       title="Permasalahan dan Rekomendasi">
+
+        <i data-lucide="triangle-alert"></i>
+        <span>Permasalahan</span>
+
+    </a>
+
+    <div class="menu-divider"></div>
+
+    <!-- LOKASI OBSERVASI -->
+
+    <a href="#halte"
+       class="menu-item"
+       title="Lokasi Observasi">
+
+        <i data-lucide="map-pin"></i>
+        <span>Lokasi Observasi</span>
+
+    </a>
+
+    <!-- DOKUMENTASI -->
+
+    <a href="#dokumentasi"
+       class="menu-item"
+       title="Dokumentasi Lapangan">
+
+        <i data-lucide="images"></i>
+        <span>Dokumentasi</span>
+
+    </a>
+
+    <!-- TENTANG KAMI -->
+
+    <a href="#tentang"
+       class="menu-item"
+       title="Tentang Kami">
+
+        <i data-lucide="info"></i>
+        <span>Tentang Kami</span>
+
+    </a>
+
+</nav>
+
+        </aside>
+
+<!-- SIDEBAR BACKDROP -->
+
+<div class="sidebar-backdrop"
+     id="sidebarBackdrop"
+     aria-hidden="true">
+</div>
+
+    <!-- KONTEN UTAMA -->
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="toggle-btn"
+                        id="toggleSidebar"
+                        aria-label="Buka atau tutup menu"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="panel-left"></i>
+
+                </button>
+
+                <div class="header-divider"></div>
+
+                <div class="header-title">
+
+                    <h2>Trans Jatim</h2>
+                    <p>Interactive WebGIS</p>
+
+                </div>
+
+            </div>
+<!-- LOGO INSTANSI -->
+
+<div class="header-institution">
+
+    <img
+        src="assets/logo/logo-ub.png"
+        alt="Universitas Brawijaya"
+        class="institution-logo">
+
+    <div class="institution-divider"></div>
+
+    <img
+        src="assets/logo/logo-pwk.png"
+        alt="PWK Universitas Brawijaya"
+        class="institution-logo">
+
+</div>
+            <div class="header-right">
+
+                <a href="webgis.html"
+   class="btn-map"
+   title="Jelajahi Peta"
+   aria-label="Jelajahi Peta">
+
+                    <i data-lucide="map-pinned"></i>
+                    <span>Jelajahi Peta</span>
+
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- HALAMAN BERANDA -->
+
+        <main class="main-content">
+
+            <section class="hero" id="beranda">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+
+                        <i data-lucide="bus-front"></i>
+                        Interactive WebGIS
+
+                    </div>
+
+                    <p class="hero-subtitle">
+                        MENGKAJI LAYANAN
+                    </p>
+
+                    <h1>TRANS JATIM</h1>
+
+                    <h2>KORIDOR I</h2>
+
+                    <p class="hero-route">
+                        Gresik — Surabaya — Sidoarjo
+                    </p>
+
+                    <p class="hero-description">
+
+                        Menelusuri layanan Trans Jatim melalui
+                        pemetaan infrastruktur, aktivitas
+                        transportasi, dan pengalaman penumpang
+                        di sepanjang Koridor I.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="webgis.html"
+                           class="btn-primary">
+
+                            Jelajahi Peta
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                        <a href="#kajian"
+                           class="btn-secondary">
+
+                            Tentang Kajian
+
+                            <i data-lucide="arrow-down"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        <!-- STATISTIK KORIDOR -->
+
+<section class="stats-container">
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+            <i data-lucide="route"></i>
+        </div>
+
+        <div class="stat-info">
+            <h3 id="panjangRute">70,23 <span>km</span></h3>
+            <p>Panjang Koridor</p>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">
+            <i data-lucide="bus-front"></i>
+        </div>
+
+        <div class="stat-info">
+            <h3 id="jumlahHalte">18</h3>
+            <p>Jumlah Halte</p>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+            <i data-lucide="map"></i>
+        </div>
+
+        <div class="stat-info">
+            <h3>3</h3>
+            <p>Kabupaten/Kota</p>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+            <i data-lucide="map-pin"></i>
+        </div>
+
+        <div class="stat-info">
+            <h3>3</h3>
+            <p>Halte Observasi</p>
+        </div>
+
+    </div>
+
+</section>
+        <!-- ==============================
+     EKSPLORASI KAJIAN
+================================ -->
+
+<section class="kajian-section" id="kajian">
+
+    <!-- JUDUL SECTION -->
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            <span class="label-line"></span>
+
+            RUANG LINGKUP KAJIAN
+
+        </div>
+
+        <h2>
+            Eksplorasi
+            <span>Layanan Trans Jatim</span>
+        </h2>
+
+        <p>
+            Kenali layanan Trans Jatim Koridor I melalui
+            enam aspek kajian yang menghubungkan kondisi
+            wilayah, infrastruktur, aktivitas transportasi,
+            dan pengalaman penumpang.
+        </p>
+
+    </div>
+
+
+    <!-- GRID KARTU -->
+
+    <div class="kajian-grid">
+
+
+        <!-- KARTU 01 -->
+
+        <a href="webgis.html?menu=overview"
+           class="kajian-card">
+
+            <div class="kajian-image overview">
+
+                <div class="kajian-number">
+                    01
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="route"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Corridor Overview</h3>
+
+                <p>
+                    Telusuri rute perjalanan, persebaran
+                    halte, wilayah pelayanan, dan pusat
+                    aktivitas di sepanjang Koridor I.
+                </p>
+
+                <div class="kajian-link">
+
+                    Jelajahi Koridor
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- KARTU 02 -->
+
+        <a href="webgis.html?menu=infrastructure"
+           class="kajian-card">
+
+            <div class="kajian-image infrastructure">
+                <div class="halte-collage">
+
+    <div class="collage-item">
+
+        <img src="assets/halte/tanggulangin.jpg"
+             alt="Halte Tanggulangin">
+<button
+    type="button"
+    class="halte-documentation-btn"
+    onclick="event.preventDefault();event.stopPropagation();openHalteGallery('OBS_01')">
+
+    <i data-lucide="images"></i>
+
+    Lihat Dokumentasi
+
+    <i data-lucide="arrow-down-right"></i>
+
+</button>
+
+    </div>
+
+    <div class="collage-item">
+
+        <img
+    src="assets/halte/medaeng.jpg"
+    alt="Halte Medaeng"
+    loading="lazy"
+    decoding="async">
+<button
+    type="button"
+    class="halte-documentation-btn"
+    onclick="event.preventDefault();event.stopPropagation();openHalteGallery('OBS_02')">
+
+    <i data-lucide="images"></i>
+
+    Lihat Dokumentasi
+
+    <i data-lucide="arrow-down-right"></i>
+
+</button>
+    </div>
+
+    <div class="collage-item">
+
+        <img
+    src="assets/halte/umg.jpg"
+    alt="Halte Universitas Muhammadiyah Gresik 1"
+    loading="lazy"
+    decoding="async">
+<button
+    type="button"
+    class="halte-documentation-btn"
+    onclick="event.preventDefault();event.stopPropagation();openHalteGallery('OBS_03')">
+
+    <i data-lucide="images"></i>
+
+    Lihat Dokumentasi
+
+    <i data-lucide="arrow-down-right"></i>
+
+</button>
+    </div>
+
+</div>
+
+                <div class="kajian-number">
+                    02
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="bus-front"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Infrastructure Mapping</h3>
+
+                <p>
+                    Amati kondisi halte, fasilitas pejalan
+                    kaki, kemudahan akses, dan keterhubungan
+                    dengan moda transportasi lainnya.
+                </p>
+
+                <div class="kajian-link">
+
+                    Lihat Infrastruktur
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- KARTU 03 -->
+
+        <a href="webgis.html?menu=activity"
+           class="kajian-card">
+
+            <div class="kajian-image activity">
+
+                <div class="kajian-number">
+                    03
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="users"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Transportation Activity</h3>
+
+                <p>
+                    Pelajari aktivitas naik dan turun
+                    penumpang, waktu tunggu, serta kondisi
+                    pelayanan selama pengamatan lapangan.
+                </p>
+
+                <div class="kajian-link">
+
+                    Lihat Aktivitas
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- KARTU 04 -->
+
+        <a href="webgis.html?menu=experience"
+           class="kajian-card">
+
+            <div class="kajian-image experience">
+
+                <div class="kajian-number">
+                    04
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="messages-square"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Passenger Experience</h3>
+
+                <p>
+                    Kenali karakteristik penumpang,
+                    tingkat kepuasan, pengalaman perjalanan,
+                    dan kendala yang dirasakan pengguna.
+                </p>
+
+                <div class="kajian-link">
+
+                    Lihat Hasil Survei
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- KARTU 05 -->
+
+        <a href="webgis.html?menu=landuse"
+           class="kajian-card">
+
+            <div class="kajian-image landuse">
+
+                <div class="kajian-number">
+                    05
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="layers-3"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Land Use Mapping</h3>
+
+                <p>
+                    Identifikasi penggunaan lahan dan
+                    hubungan keberadaan halte dengan
+                    pusat aktivitas di kawasan sekitarnya.
+                </p>
+
+                <div class="kajian-link">
+
+                    Jelajahi Kawasan
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+
+        <!-- KARTU 06 -->
+
+        <a href="webgis.html?menu=problems"
+           class="kajian-card">
+
+            <div class="kajian-image problems">
+
+                <div class="kajian-number">
+                    06
+                </div>
+
+                <div class="kajian-icon">
+                    <i data-lucide="triangle-alert"></i>
+                </div>
+
+            </div>
+
+            <div class="kajian-content">
+
+                <h3>Problems & Recommendations</h3>
+
+                <p>
+                    Temukan lokasi permasalahan,
+                    penyebab, dampak, serta rekomendasi
+                    perbaikan pelayanan Trans Jatim.
+                </p>
+
+                <div class="kajian-link">
+
+                    Lihat Rekomendasi
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+<!-- ================================
+     GALERI HALTE OBSERVASI
+================================ -->
+
+<section class="halte-section" id="halte">
+
+    <div class="halte-wrapper">
+
+        <!-- INFORMASI HALTE -->
+
+        <div class="halte-info">
+
+            <div class="halte-label">
+
+                <span class="halte-line"></span>
+
+                LOKASI OBSERVASI
+
+            </div>
+
+            <h2 class="halte-heading">
+
+                Tiga Halte,
+                <br>
+                <span>Tiga Sudut Pandang.</span>
+
+            </h2>
+
+            <p class="halte-intro">
+
+                Pengamatan dilakukan pada tiga halte
+                di sepanjang Koridor I untuk mengetahui
+                kondisi fasilitas, aktivitas penumpang,
+                dan keterkaitan halte dengan kawasan
+                di sekitarnya.
+
+            </p>
+
+            <!-- DETAIL HALTE -->
+
+            <div class="halte-detail" aria-live="polite">
+
+                <div class="halte-code" id="halteCode">
+
+                    OBS_01
+
+                </div>
+
+                <h3 id="halteName">
+
+                    Halte Tanggulangin
+
+                </h3>
+
+                <div class="halte-location">
+
+                    <i data-lucide="map-pin"></i>
+
+                    <span id="halteLocation">
+
+                        Kabupaten Sidoarjo
+
+                    </span>
+
+                </div>
+
+                <p id="halteDescription">
+
+                    Observasi mencakup kondisi fisik halte,
+                    akses pejalan kaki, aktivitas penumpang,
+                    dan waktu tunggu layanan Trans Jatim.
+
+                </p>
+
+            </div>
+
+            <!-- TOMBOL PETA DAN DOKUMENTASI -->
+
+<div class="halte-action-group">
+
+    <a href="webgis.html?halte=OBS_01"
+       class="halte-button"
+       id="halteMapLink">
+
+        <i data-lucide="map-pinned"></i>
+
+        Lihat pada Peta
+
+        <i data-lucide="arrow-up-right"></i>
+
+    </a>
+
+    <button
+        type="button"
+        id="observationGalleryBtn"
+        class="observation-gallery-btn">
+
+        <i data-lucide="images"></i>
+
+        Lihat Dokumentasi
+
+        <i data-lucide="arrow-down-right"></i>
+
+    </button>
+
+</div>
+
+
+<!-- NAVIGASI SLIDER -->
+
+<div class="halte-navigation">
+
+    <button
+        type="button"
+        id="prevHalte"
+        class="slider-button"
+        aria-label="Halte sebelumnya">
+
+        <i data-lucide="arrow-left"></i>
+
+    </button>
+
+    <button
+        type="button"
+        id="nextHalte"
+        class="slider-button"
+        aria-label="Halte berikutnya">
+
+        <i data-lucide="arrow-right"></i>
+
+    </button>
+
+    <div class="slider-counter">
+
+        <span id="currentSlide">01</span>
+
+        <span class="counter-divider">/</span>
+
+        <span>03</span>
+
+    </div>
+
+</div>
+
+</div>
+
+
+        <!-- FOTO HALTE -->
+
+        <div class="halte-visual">
+
+            <div class="halte-slider">
+
+               <img
+    src="assets/halte/tanggulangin.jpg"
+    alt="Halte Tanggulangin"
+    class="halte-slide active"
+    loading="eager"
+    decoding="async">
+
+<img
+    src="assets/halte/medaeng.jpg"
+    alt="Halte Medaeng"
+    class="halte-slide"
+    loading="eager"
+    decoding="async">
+
+<img
+    src="assets/halte/umg.jpg"
+    alt="Halte Universitas Muhammadiyah Gresik 1"
+    class="halte-slide"
+    loading="eager"
+    decoding="async">
+
+                <!-- OVERLAY -->
+
+                <div class="halte-overlay"></div>
+
+                <!-- BADGE FOTO -->
+
+                <div class="photo-badge">
+
+                    <i data-lucide="camera"></i>
+
+                    Dokumentasi Lapangan
+
+                </div>
+
+                <!-- CAPTION FOTO -->
+
+                <div class="photo-caption">
+
+                    <span>TRANS JATIM • KORIDOR I</span>
+
+                    <h3 id="photoTitle">
+
+                        Halte Tanggulangin
+
+                    </h3>
+
+                </div>
+
+                <!-- INDIKATOR SLIDE -->
+
+                <div class="slider-dots">
+
+                    <button class="slider-dot active"
+                            data-slide="0"
+                            aria-label="Halte Tanggulangin">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="1"
+                            aria-label="Halte Medaeng">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="2"
+                            aria-label="Halte UMG 1">
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- GALERI DOKUMENTASI LAPANGAN -->
+<!-- ====================================== -->
+
+<section class="tj-gallery" id="dokumentasi">
+
+    <!-- JUDUL -->
+
+    <div class="tj-gallery-heading">
+
+        <div class="tj-gallery-badge">
+
+            <i data-lucide="camera"></i>
+
+            DOKUMENTASI LAPANGAN
+
+        </div>
+
+        <h2>
+            Cerita di Sepanjang Koridor
+        </h2>
+
+        <p>
+            Dokumentasi kondisi infrastruktur,
+            aktivitas perjalanan, dan pengalaman
+            penumpang Trans Jatim Koridor I selama
+            pelaksanaan observasi lapangan.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTIK -->
+
+    <div class="tj-gallery-stats">
+
+        <div class="tj-stat-card">
+
+            <div class="tj-stat-icon tj-blue">
+
+                <i data-lucide="images"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="galleryTotal">0</strong>
+
+                <span>Total Dokumentasi</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="tj-stat-card">
+
+            <div class="tj-stat-icon tj-green">
+
+                <i data-lucide="image"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="galleryPhotos">0</strong>
+
+                <span>Foto Lapangan</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="tj-stat-card">
+
+            <div class="tj-stat-icon tj-orange">
+
+                <i data-lucide="video"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="galleryVideos">0</strong>
+
+                <span>Video Dokumentasi</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="tj-stat-card">
+
+            <div class="tj-stat-icon tj-purple">
+
+                <i data-lucide="map-pin"></i>
+
+            </div>
+
+            <div>
+
+                <strong id="galleryLocations">0</strong>
+
+                <span>Lokasi Observasi</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTER -->
+
+    <div class="tj-gallery-filter">
+
+        <div class="tj-filter-group">
+
+            <label for="galleryLocation">
+                Lokasi Observasi
+            </label>
+
+            <select id="galleryLocation">
+
+                <option value="">
+                    Semua Lokasi
+                </option>
+
+                <option value="OBS_01">
+                    Halte Tanggulangin
+                </option>
+
+                <option value="OBS_02">
+                    Halte Medaeng
+                </option>
+
+                <option value="OBS_03">
+                    Halte UMG 1
+                </option>
+
+                <option value="UMUM">
+                    Sepanjang Koridor
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="tj-filter-group">
+
+            <label for="galleryCategory">
+                Kategori Dokumentasi
+            </label>
+
+            <select id="galleryCategory">
+
+                <option value="">
+                    Semua Kategori
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="tj-filter-group">
+
+            <label for="galleryMedia">
+                Jenis Media
+            </label>
+
+            <select id="galleryMedia">
+
+                <option value="">
+                    Semua Media
+                </option>
+
+                <option value="Foto">
+                    Foto
+                </option>
+
+                <option value="Video">
+                    Video
+                </option>
+
+                <option value="Instagram">
+                    Instagram
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="tj-reset-filter"
+            id="galleryReset">
+
+            <i data-lucide="rotate-ccw"></i>
+
+            Reset Filter
+
+        </button>
+
+    </div>
+
+
+    <!-- JUMLAH HASIL -->
+
+    <div class="tj-gallery-result">
+
+        <p id="galleryResult" aria-live="polite">
+
+            Memuat dokumentasi...
+
+        </p>
+
+    </div>
+
+
+    <!-- LOADING -->
+
+    <div
+        class="tj-gallery-loading"
+        id="galleryLoading">
+
+        <div class="tj-spinner"></div>
+
+        <p>Memuat dokumentasi lapangan...</p>
+
+    </div>
+
+
+    <!-- GRID DOKUMENTASI -->
+
+    <div
+        class="tj-gallery-grid"
+        id="galleryGrid">
+
+    </div>
+
+
+    <!-- DATA KOSONG -->
+
+    <div
+        class="tj-gallery-empty"
+        id="galleryEmpty"
+        hidden>
+
+        <i data-lucide="image-off"></i>
+
+        <h3 id="galleryEmptyTitle">
+            Dokumentasi tidak ditemukan
+        </h3>
+
+        <p id="galleryEmptyText">
+            Silakan pilih kategori atau lokasi lainnya.
+        </p>
+
+        <button
+            type="button"
+            id="galleryRetry"
+            hidden>
+
+            Coba Lagi
+
+        </button>
+
+    </div>
+
+
+    <!-- TAMPILKAN LEBIH BANYAK -->
+
+    <div class="tj-gallery-more">
+
+        <button
+            type="button"
+            id="galleryLoadMore"
+            hidden>
+
+            Tampilkan Lebih Banyak
+
+            <i data-lucide="chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- TIM PENYUSUN WEBGIS -->
+<!-- ====================================== -->
+
+
+
+<!-- =================================
+     TIM PENYUSUN
+================================= -->
+
+<section class="team-section" id="tentang">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+
+            <span class="label-line"></span>
+
+            TENTANG KAMI
+
+        </div>
+
+        <h2>
+            Tim <span>Penyusun</span>
+        </h2>
+
+        <p>
+            Kajian layanan Trans Jatim Koridor I disusun
+            oleh Kelompok 4 dalam mata kuliah Perencanaan
+            Transportasi, Program Studi Perencanaan Wilayah
+            dan Kota, Fakultas Teknik, Universitas Brawijaya.
+        </p>
+
+    </div>
+
+
+    <!-- INFORMASI AKADEMIK -->
+
+    <div class="academic-grid">
+
+        <div class="academic-card">
+
+            <div class="academic-icon">
+
+                <i data-lucide="book-open"></i>
+
+            </div>
+
+            <div>
+
+                <p>Mata Kuliah</p>
+
+                <h3>Perencanaan Transportasi</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="academic-card">
+
+            <div class="academic-icon">
+
+                <i data-lucide="graduation-cap"></i>
+
+            </div>
+
+            <div>
+
+                <p>Dosen Pengampu</p>
+
+                <h3>Fauzul Rizal Sutikno, Ph.D.</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="academic-card">
+
+            <div class="academic-icon">
+
+                <i data-lucide="calendar-days"></i>
+
+            </div>
+
+            <div>
+
+                <p>Tahun Akademik</p>
+
+                <h3>2026/2027</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANGGOTA KELOMPOK -->
+
+    <div class="team-header">
+
+        <h3>Kelompok 4</h3>
+
+        <span class="team-count">
+
+    <i data-lucide="users"></i>
+
+    <span id="teamCount">22</span> Anggota
+
+</span>
+
+    </div>
+
+
+    <!-- KARTU ANGGOTA OTOMATIS -->
+
+    <div class="team-grid" id="teamGrid">
+
+    </div>
+
+
+    <!-- TOMBOL SELURUH ANGGOTA -->
+
+    <div class="team-action">
+
+        <button id="teamToggle"
+                class="team-button"
+                aria-expanded="false"
+                aria-controls="teamGrid">
+
+            <span id="teamToggleText">
+    Tampilkan Seluruh Anggota
+</span>
+
+            <i data-lucide="chevron-down"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <!-- IDENTITAS WEBSITE -->
+
+        <div class="footer-brand">
+
+            <div class="footer-title">
+
+                <i data-lucide="bus-front"></i>
+
+                <h2>Trans Jatim</h2>
+
+            </div>
+
+            <p>
+
+                WebGIS interaktif kajian layanan
+                Trans Jatim Koridor I yang menghubungkan
+                Kabupaten Sidoarjo, Kota Surabaya,
+                dan Kabupaten Gresik.
+
+            </p>
+
+        </div>
+
+
+        <!-- NAVIGASI -->
+
+        <div class="footer-menu">
+
+            <h3>Navigasi</h3>
+
+            <a href="#beranda">Beranda</a>
+
+            <a href="webgis.html">Peta Interaktif</a>
+
+            <a href="#kajian">Ruang Lingkup Kajian</a>
+
+            <a href="#halte">Lokasi Observasi</a>
+
+            <a href="#tentang">Tim Penyusun</a>
+
+        </div>
+
+
+        <!-- INSTANSI -->
+
+        <div class="footer-institution">
+
+            <h3>Identitas Akademik</h3>
+
+            <p>Perencanaan Wilayah dan Kota</p>
+
+            <p>Fakultas Teknik</p>
+
+            <p>Universitas Brawijaya</p>
+
+            <p>Malang, Jawa Timur</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- BAGIAN BAWAH FOOTER -->
+
+    <div class="footer-bottom">
+
+        <p>
+
+            © 2026 Kelompok 4 — PWK FT-UB
+
+        </p>
+
+        <p>
+
+            WebGIS untuk keperluan akademik
+
+        </p>
+
+        <a href="#beranda" class="back-top">
+
+            <i data-lucide="arrow-up"></i>
+
+            Kembali ke atas
+
+        </a>
+
+    </div>
+
+</footer>
+</main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/sidebar.js"></script>
+    <script src="js/main.js"></script>
+
+<!-- ====================================== -->
+<!-- POPUP GALERI MULTIMEDIA -->
+<!-- ====================================== -->
+
+<dialog
+    class="tj-lightbox"
+    id="galleryLightbox"
+    aria-labelledby="galleryModalTitle">
+
+    <button
+        type="button"
+        class="tj-lightbox-close"
+        id="galleryClose"
+        aria-label="Tutup dokumentasi">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+
+    <div class="tj-lightbox-media">
+
+        <button
+            type="button"
+            class="tj-lightbox-prev"
+            id="galleryPrev"
+            aria-label="Dokumentasi sebelumnya">
+
+            <i data-lucide="chevron-left"></i>
+
+        </button>
+
+
+        <div id="galleryViewer"></div>
+
+
+        <button
+            type="button"
+            class="tj-lightbox-next"
+            id="galleryNext"
+            aria-label="Dokumentasi berikutnya">
+
+            <i data-lucide="chevron-right"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="tj-lightbox-info">
+
+        <div class="tj-lightbox-meta">
+
+            <span id="galleryModalCategory"></span>
+
+            <span id="galleryModalCounter"></span>
+
+        </div>
+
+
+        <h3 id="galleryModalTitle"></h3>
+
+
+        <div class="tj-lightbox-location">
+
+            <i data-lucide="map-pin"></i>
+
+            <span id="galleryModalLocation"></span>
+
+        </div>
+
+
+        <p id="galleryModalDescription"></p>
+
+
+        <div class="tj-lightbox-footer">
+
+            <span id="galleryModalDate"></span>
+
+            <a
+                id="galleryOriginal"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <i data-lucide="external-link"></i>
+
+                Buka Media Asli
+
+            </a>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<!-- JAVASCRIPT GALERI -->
+
+<script src="js/gallery.js"></script>
+
+<!-- TEAM JAVASCRIPT -->
+
+<script src="js/team.js"></script>
+
+<script src="js/beranda-koridor.js" defer></script>
+
+</body>
+
+</html>

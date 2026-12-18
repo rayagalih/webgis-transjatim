@@ -1,0 +1,780 @@
+/* LAPTOP */
+
+@media (max-width: 1300px) {
+
+    .stats-container {
+
+        margin: -40px 25px 45px;
+
+        gap: 14px;
+
+    }
+
+    .stat-card {
+
+        padding: 20px;
+
+        gap: 14px;
+
+    }
+
+    .stat-icon {
+
+        width: 50px;
+        height: 50px;
+
+        min-width: 50px;
+
+    }
+
+    .stat-info h3 {
+
+        font-size: 27px;
+
+    }
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .stats-container {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .hero-content {
+
+        padding: 50px 40px 90px;
+
+    }
+
+}
+
+
+/* SMARTPHONE */
+
+@media (max-width: 768px) {
+
+    .main-content {
+
+        padding: 12px;
+
+    }
+
+    .hero {
+
+        min-height: 480px;
+
+        border-radius: 15px;
+
+    }
+
+    .hero-content {
+
+        padding: 40px 24px 75px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 42px;
+
+        letter-spacing: -1px;
+
+    }
+
+    .hero h2 {
+
+        font-size: 28px;
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 12px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .hero-route {
+
+        font-size: 16px;
+
+    }
+
+    .hero-description {
+
+        font-size: 14px;
+
+    }
+
+    .stats-container {
+
+        margin: -30px 12px 35px;
+
+        gap: 12px;
+
+    }
+
+    .stat-card {
+
+        padding: 18px;
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+    .stat-info h3 {
+
+        font-size: 25px;
+
+    }
+
+    .stat-info p {
+
+        font-size: 12px;
+
+    }
+
+}/* =================================
+   RESPONSIVE GALERI HALTE
+================================= */
+
+
+/* LAPTOP */
+
+@media (max-width: 1300px) {
+
+    .halte-section {
+
+        padding: 45px;
+
+    }
+
+    .halte-wrapper {
+
+        gap: 40px;
+
+    }
+
+    .halte-slider {
+
+        height: 480px;
+
+    }
+
+    .halte-heading {
+
+        font-size: 38px;
+
+    }
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+
+    .halte-wrapper {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+    .halte-section {
+
+        padding: 40px;
+
+    }
+
+    .halte-slider {
+
+        height: 420px;
+
+    }
+
+    .halte-intro {
+
+        max-width: 100%;
+
+    }
+
+    .halte-detail {
+
+        min-height: auto;
+
+    }
+
+}
+
+
+/* SMARTPHONE */
+
+@media (max-width: 768px) {
+
+    .halte-section {
+
+        padding: 25px;
+
+        border-radius: 18px;
+
+    }
+
+    .halte-heading {
+
+        font-size: 30px;
+
+    }
+
+    .halte-intro {
+
+        font-size: 14px;
+
+    }
+
+    .halte-detail h3 {
+
+        font-size: 21px;
+
+    }
+
+    .halte-detail p {
+
+        font-size: 13px;
+
+    }
+
+    .halte-slider {
+
+        height: 300px;
+
+        border-radius: 16px;
+
+    }
+
+    .photo-caption {
+
+        left: 20px;
+
+        right: 20px;
+
+        bottom: 55px;
+
+    }
+
+    .photo-caption h3 {
+
+        font-size: 18px;
+
+    }
+
+    .photo-badge {
+
+        top: 15px;
+
+        left: 15px;
+
+        font-size: 11px;
+
+    }
+
+    .slider-dots {
+
+        left: 20px;
+
+        bottom: 22px;
+
+    }
+
+}
+
+
+/* AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .halte-slide,
+    .slider-dot,
+    .slider-button {
+
+        transition: none;
+
+    }
+
+}/* RESPONSIVE LOGO INSTANSI */
+
+@media (max-width: 1100px) {
+
+    .institution-logo {
+
+        height: 40px;
+
+        max-width: 100px;
+
+    }
+
+    .header-institution {
+
+        gap: 14px;
+
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .header-institution {
+
+        display: none;
+
+    }
+
+}/* =================================
+   RESPONSIVE TIM DAN FOOTER
+================================= */
+
+@media (max-width: 1300px) {
+
+    .team-grid {
+
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+    .team-section {
+
+        padding: 25px 25px 60px;
+
+    }
+
+    .academic-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+@media (max-width: 1050px) {
+
+    .academic-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .team-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .footer-content {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 35px;
+
+    }
+
+    .footer-brand {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .site-footer {
+
+        padding: 40px;
+
+    }
+
+    .footer-bottom {
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .team-section {
+
+        padding: 15px 12px 45px;
+
+    }
+
+    .team-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .team-card {
+
+        min-height: 85px;
+
+    }
+
+    .team-header h3 {
+
+        font-size: 20px;
+
+    }
+
+    .team-count {
+
+        font-size: 11px;
+
+        padding: 8px 12px;
+
+    }
+
+    .footer-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .site-footer {
+
+        padding: 30px 25px;
+
+        border-radius: 18px;
+
+    }
+
+}/* ======================================
+   RESPONSIVE HEADER BERANDA
+====================================== */
+
+@media (max-width: 768px) {
+
+    body:has(#sidebarBackdrop) .topbar {
+
+        left: 0;
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+        padding: 0 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 12px;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-left {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        min-width: 0;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-title h2 {
+
+        font-size: 17px;
+
+        white-space: nowrap;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-title p {
+
+        font-size: 11px;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-divider {
+
+        display: none;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-institution {
+
+        position: static;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        transform: none;
+
+    }
+
+    body:has(#sidebarBackdrop) .institution-logo {
+
+        width: 32px;
+
+        height: 32px;
+
+        object-fit: contain;
+
+    }
+
+    body:has(#sidebarBackdrop) .btn-map {
+
+        width: 44px;
+
+        height: 44px;
+
+        padding: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 12px;
+
+    }
+
+    body:has(#sidebarBackdrop) .btn-map span {
+
+        display: none;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body:has(#sidebarBackdrop) .topbar {
+
+        padding: 0 10px;
+
+        gap: 6px;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-title h2 {
+
+        font-size: 15px;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-title p {
+
+        display: none;
+
+    }
+
+    body:has(#sidebarBackdrop) .institution-logo {
+
+        width: 26px;
+
+        height: 26px;
+
+    }
+
+    body:has(#sidebarBackdrop) .header-institution {
+
+        gap: 6px;
+
+    }
+
+    body:has(#sidebarBackdrop) .institution-divider {
+
+        height: 24px;
+
+    }
+
+}/* =====================================
+   WEBGIS MOBILE OPTIMIZATION
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    body.webgis-page {
+        overflow: hidden;
+    }
+
+    .webgis-page .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .webgis-page .map-workspace {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .webgis-page #map {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* PANEL KONTROL PETA */
+
+    .webgis-page #mapPanel {
+        width: min(320px, calc(100% - 24px));
+        max-height: calc(100dvh - 190px);
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .webgis-page #mapPanel .panel-body {
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* LEGENDA */
+
+    .webgis-page .tj-public-legend {
+        max-height: 45dvh;
+        overflow-y: auto;
+    }
+
+    /* POPUP ATRIBUT */
+
+    .webgis-page .leaflet-popup-content {
+        max-width: 65vw;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* TOMBOL ANALISIS */
+
+    .webgis-page .analysis-toggle {
+        right: 12px;
+        bottom: 60px;
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .webgis-page .analysis-toggle span {
+        display: none;
+    }
+
+    /* DASHBOARD ANALISIS */
+
+    .webgis-page .analysis-panel {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 12px;
+        max-height: 75dvh;
+        border-radius: 18px;
+    }
+
+}/* =====================================
+   WEBGIS MOBILE SIDEBAR
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .webgis-page #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 270px;
+        height: 100dvh;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        z-index: 3000;
+        visibility: hidden;
+    }
+
+    .webgis-page #sidebar.expanded {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    left: 0 !important;
+    width: 270px !important;
+    pointer-events: auto;
+    z-index: 3000;
+}
+
+    .webgis-page #mainWrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .webgis-page #mapWorkspace {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .webgis-page #map {
+        width: 100% !important;
+    }
+
+    .webgis-page #mapPanel {
+        max-width: calc(100vw - 24px);
+        max-height: 65dvh;
+    }
+
+}#closeMobileSidebar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .webgis-page #closeMobileSidebar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 18px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,.12);
+        color: white;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    #closeMobileSidebar svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .webgis-page #sidebar {
+        overflow-y: auto;
+    }
+
+}

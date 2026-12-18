@@ -1,0 +1,39 @@
+[
+    {
+
+    "id": "OBS_01",
+    "nama": "Halte Tanggulangin",
+    "wilayah": "Kabupaten Sidoarjo",
+    "kondisi": "Baik",
+    "fasilitas": "Relatif lengkap, tetapi belum tersedia guiding block dan ramp",
+    "akses": "Terhubung dengan kendaraan pribadi, angkutan umum, dan pedestrian",
+    "naik": 18,
+    "turun": 5,
+    "waktuTunggu": "10–17 menit"
+},
+
+    {
+        "id": "OBS_02",
+        "nama": "Halte Medaeng",
+        "wilayah": "Kabupaten Sidoarjo",
+        "kondisi": "Kurang memadai",
+        "fasilitas": "Tidak tersedia tempat duduk, pedestrian terhubung, penyeberangan, dan guiding block",
+        "akses": "Koneksi tersedia dengan kendaraan pribadi, tetapi akses pedestrian terbatas",
+        "naik": 8,
+        "turun": 22,
+        "waktuTunggu": "1-9 menit"
+    
+    },
+    {
+        "id": "OBS_03",
+        "nama": "Halte Universitas Muhammadiyah Gresik 1",
+        "wilayah": "Kabupaten Gresik",
+        "kondisi": "Baik",
+        "fasilitas": "Relatif lengkap, tetapi belum tersedia papan informasi dan guiding block",
+        "akses": "Terhubung dengan kendaraan pribadi, angkutan umum, dan pedestrian",
+        "naik": 11,
+        "turun": 19,
+        "waktuTunggu": "1-13 menit"
+      
+    }
+]

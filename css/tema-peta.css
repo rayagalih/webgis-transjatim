@@ -1,0 +1,20 @@
+/* Koridor I · Gunakan setelah stylesheet WebGIS lainnya */
+body.webgis-page{--k-ink:#08294d;--k-blue:#075fc6;--k-teal:#007768;--k-edge:#dce9f4}
+.webgis-page #sidebar{background:linear-gradient(180deg,#062c51,#051f39)}
+.webgis-page #sidebar .logo-icon{background:linear-gradient(135deg,#064aab,#00a693);border-radius:12px 3px;color:white}
+.webgis-page #sidebar .menu-item.active,.webgis-page .topbar .btn-map,.webgis-page #analysisToggle,.webgis-page .analysis-tabs button.active{background:var(--k-blue);color:white;border-radius:9px;box-shadow:0 4px 12px #063a701a}
+.webgis-page #sidebar .menu-item:hover,.webgis-page .topbar .btn-map:hover,.webgis-page #analysisToggle:hover{background:#064990;color:white}
+.webgis-page .topbar{background:white;border-bottom:1px solid var(--k-edge);box-shadow:0 3px 15px #143d6710}
+.webgis-page .topbar .header-title h2{color:var(--k-ink);letter-spacing:-.5px}
+.webgis-page .topbar .header-title p{color:var(--k-teal);font-weight:600}
+.webgis-page :is(#mapPanel,#analysisPanel,.map-title-card,.map-toolbar){border:1px solid var(--k-edge);border-radius:15px;color:var(--k-ink);box-shadow:0 10px 32px #06294d22;background:white}
+.webgis-page .map-title-icon{background:#e1f9ef;color:var(--k-teal);border-radius:10px}
+.webgis-page :is(.panel-header,.analysis-header){background:linear-gradient(108deg,#fff,#eff8ff);border-radius:14px 14px 0 0;border-bottom:1px solid var(--k-edge)}
+.webgis-page .panel-heading svg,.webgis-page .analysis-header small{color:var(--k-teal)}
+.webgis-page #mapPanel .panel-tab.active{color:var(--k-blue);border-bottom-color:var(--k-blue);background:#f1f8ff}
+.webgis-page .panel-footer{background:#f5faff;color:var(--k-ink)}
+.webgis-page .map-tool:hover,.webgis-page .analysis-link{background:#e6f8f5;color:var(--k-teal)}
+.webgis-page .analysis-card{border-color:var(--k-edge);border-radius:12px}
+.webgis-page .analysis-card h4{color:var(--k-ink)}
+.webgis-page .analysis-bar div{background:linear-gradient(90deg,#075fc6,#008678)}
+.webgis-page :is(.topbar,.sidebar,#mapPanel,#analysisPanel) :focus-visible{outline:2px solid #008678;outline-offset:2px}

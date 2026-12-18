@@ -1,0 +1,1320 @@
+/* =========================================
+   WEBGIS TRANS JATIM
+   GALERI DOKUMENTASI
+========================================= */
+
+.tj-gallery,
+.tj-gallery *,
+.tj-lightbox,
+.tj-lightbox * {
+    box-sizing: border-box;
+}
+
+.tj-gallery [hidden],
+.tj-lightbox [hidden] {
+    display: none !important;
+}
+
+.tj-gallery {
+    padding: 85px 0;
+    color: #102c46;
+    font-family: inherit;
+    scroll-margin-top: 90px;
+}
+
+
+/* =========================================
+   JUDUL
+========================================= */
+
+.tj-gallery-heading {
+    max-width: 800px;
+    margin-bottom: 38px;
+}
+
+.tj-gallery-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    background: #eaf3ff;
+    color: #1677ff;
+
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    margin-bottom: 18px;
+}
+
+.tj-gallery-badge svg {
+    width: 17px;
+    height: 17px;
+}
+
+.tj-gallery-heading h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -1px;
+
+    color: #102c46;
+
+    margin: 0 0 14px;
+}
+
+.tj-gallery-heading p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #64748b;
+    margin: 0;
+}
+
+
+/* =========================================
+   STATISTIK
+========================================= */
+
+.tj-gallery-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tj-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    padding: 23px;
+
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 18px;
+
+    box-shadow: 0 4px 15px rgba(15, 42, 68, 0.025);
+
+    transition: 0.25s;
+}
+
+.tj-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 42, 68, 0.07);
+}
+
+.tj-stat-icon {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 16px;
+    flex-shrink: 0;
+}
+
+.tj-stat-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.tj-blue {
+    background: #eaf3ff;
+    color: #1677ff;
+}
+
+.tj-green {
+    background: #e2f8ed;
+    color: #16a34a;
+}
+
+.tj-orange {
+    background: #fff1e4;
+    color: #f97316;
+}
+
+.tj-purple {
+    background: #f0eaff;
+    color: #8b5cf6;
+}
+
+.tj-stat-card strong {
+    display: block;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 750;
+    color: #102c46;
+    margin-bottom: 5px;
+}
+
+.tj-stat-card span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   FILTER
+========================================= */
+
+.tj-gallery-filter {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    gap: 20px;
+    align-items: end;
+
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid #e5eaf0;
+    border-radius: 18px;
+
+    margin-bottom: 24px;
+}
+
+.tj-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tj-filter-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #17344e;
+}
+
+.tj-filter-group select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+
+    font: inherit;
+    font-size: 14px;
+    color: #334155;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tj-filter-group select:focus {
+    outline: none;
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px #1677ff15;
+}
+
+.tj-reset-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    height: 48px;
+    padding: 0 20px;
+
+    background: #eaf3ff;
+    color: #1677ff;
+
+    border: none;
+    border-radius: 11px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tj-reset-filter:hover {
+    background: #dbeafe;
+}
+
+.tj-reset-filter svg {
+    width: 17px;
+    height: 17px;
+}
+
+.tj-gallery-result p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 22px;
+}
+
+
+/* =========================================
+   GRID GALERI
+========================================= */
+
+.tj-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tj-gallery-card {
+    display: block;
+    min-width: 0;
+    padding: 0;
+
+    border: 1px solid #e5eaf0;
+    border-radius: 19px;
+
+    background: white;
+    overflow: hidden;
+
+    text-align: left;
+    font: inherit;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tj-gallery-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(15, 42, 68, 0.10);
+}
+
+.tj-gallery-image {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+    background: #e8eef5;
+}
+
+.tj-gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tj-gallery-card:hover img {
+    transform: scale(1.07);
+}
+
+.tj-gallery-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(7, 30, 49, 0.35);
+
+    opacity: 0;
+    transition: 0.25s;
+}
+
+.tj-gallery-card:hover .tj-gallery-overlay,
+.tj-gallery-card:focus-visible .tj-gallery-overlay,
+.tj-gallery-overlay.is-video {
+    opacity: 1;
+}
+
+.tj-gallery-overlay.is-video {
+    background: rgba(7, 30, 49, 0.15);
+}
+
+.tj-gallery-overlay svg {
+    width: 50px;
+    height: 50px;
+
+    padding: 13px;
+
+    border-radius: 50%;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(8px);
+}
+
+.tj-media-badge {
+    position: absolute;
+
+    left: 15px;
+    top: 15px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    background: rgba(7, 30, 49, 0.80);
+    color: white;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tj-media-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tj-gallery-content {
+    padding: 20px;
+}
+
+.tj-gallery-category {
+    display: inline-block;
+
+    padding: 6px 11px;
+
+    border-radius: 8px;
+
+    background: #eaf3ff;
+    color: #1677ff;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tj-gallery-content h3 {
+    margin: 13px 0 10px;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: #102c46;
+
+    overflow-wrap: anywhere;
+}
+
+.tj-gallery-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.tj-gallery-location svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.tj-gallery-date {
+    display: block;
+
+    margin-top: 15px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #edf2f7;
+
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.tj-image-fallback {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+
+    background: #eaf3ff;
+    color: #1677ff;
+
+    font-size: 13px;
+}
+
+.tj-image-fallback svg {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* =========================================
+   LOADING DAN DATA KOSONG
+========================================= */
+
+.tj-gallery-loading,
+.tj-gallery-empty {
+    text-align: center;
+    padding: 70px 20px;
+    color: #64748b;
+}
+
+.tj-spinner {
+    width: 42px;
+    height: 42px;
+
+    margin: 0 auto 18px;
+
+    border: 4px solid #e2e8f0;
+    border-top-color: #1677ff;
+    border-radius: 50%;
+
+    animation: tj-spin 0.8s linear infinite;
+}
+
+@keyframes tj-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.tj-gallery-empty svg {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 18px;
+
+    color: #94a3b8;
+}
+
+.tj-gallery-empty h3 {
+    margin-bottom: 10px;
+    color: #17344e;
+}
+
+.tj-gallery-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+}
+
+.tj-gallery-more button,
+#galleryRetry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 28px;
+
+    border: 1px solid #1677ff;
+    border-radius: 13px;
+
+    background: white;
+    color: #1677ff;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.tj-gallery-more button:hover,
+#galleryRetry:hover {
+    background: #1677ff;
+    color: white;
+}
+
+.tj-gallery-more svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.tj-lightbox {
+    width: min(950px, 92vw);
+    max-width: 950px;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 22px;
+
+    background: white;
+    color: #102c46;
+
+    overflow-y: auto;
+
+    font-family: inherit;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.3);
+}
+
+.tj-lightbox::backdrop {
+    background: rgba(5, 20, 35, 0.78);
+    backdrop-filter: blur(7px);
+}
+
+.tj-lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+
+    cursor: pointer;
+    z-index: 10;
+}
+
+.tj-lightbox-close:hover {
+    background: #ef4444;
+}
+
+.tj-lightbox-media {
+    position: relative;
+    background: #071827;
+}
+
+#galleryViewer {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: min(55dvh, 560px);
+}
+
+#galleryViewer img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+#galleryViewer iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.tj-lightbox-prev,
+.tj-lightbox-next {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+.tj-lightbox-prev {
+    left: 18px;
+}
+
+.tj-lightbox-next {
+    right: 18px;
+}
+
+.tj-lightbox-prev:hover,
+.tj-lightbox-next:hover {
+    background: #1677ff;
+}
+
+.tj-lightbox-info {
+    padding: 25px 30px;
+}
+
+.tj-lightbox-meta,
+.tj-lightbox-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#galleryModalCategory {
+    background: #eaf3ff;
+    color: #1677ff;
+
+    border-radius: 8px;
+    padding: 7px 13px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#galleryModalCounter {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.tj-lightbox-info h3 {
+    margin: 15px 0 10px;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.tj-lightbox-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    font-size: 14px;
+}
+
+.tj-lightbox-location svg {
+    width: 17px;
+    height: 17px;
+}
+
+#galleryModalDescription {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 18px 0;
+    color: #475569;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.tj-lightbox-footer {
+    border-top: 1px solid #e5eaf0;
+    padding-top: 18px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.tj-lightbox-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #1677ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.tj-lightbox-footer svg {
+    width: 16px;
+    height: 16px;
+}
+
+.tj-instagram-view {
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.tj-instagram-view a {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: #db2777;
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .tj-gallery-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tj-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tj-gallery-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .tj-gallery {
+        padding: 55px 0;
+    }
+
+    .tj-gallery-heading h2 {
+        font-size: 28px;
+    }
+
+    .tj-gallery-heading p {
+        font-size: 14px;
+    }
+
+    .tj-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tj-gallery-filter {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .tj-gallery-stats {
+        gap: 10px;
+    }
+
+    .tj-stat-card {
+        padding: 14px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tj-stat-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .tj-stat-card strong {
+        font-size: 23px;
+    }
+
+    .tj-stat-card span {
+        font-size: 12px;
+    }
+
+    .tj-lightbox {
+        width: 94vw;
+    }
+
+    #galleryViewer {
+        height: 38dvh;
+    }
+
+    .tj-lightbox-info {
+        padding: 20px;
+    }
+
+    .tj-lightbox-info h3 {
+        font-size: 20px;
+    }
+
+    .tj-lightbox-prev,
+    .tj-lightbox-next {
+        width: 35px;
+        height: 35px;
+    }
+
+    .tj-lightbox-prev {
+        left: 8px;
+    }
+
+    .tj-lightbox-next {
+        right: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tj-gallery *,
+    .tj-lightbox * {
+        transition: none;
+        animation: none;
+    }
+
+}@media (prefers-reduced-motion: no-preference) {
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+}/* =========================================
+   TOMBOL DOKUMENTASI HALTE
+========================================= */
+
+.halte-documentation-btn {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 13px 18px;
+
+    margin-top: 20px;
+
+    background: #edf5ff;
+
+    color: #1677ff;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+
+.halte-documentation-btn svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+.halte-documentation-btn:hover {
+
+    background: #1677ff;
+
+    border-color: #1677ff;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(22, 119, 255, 0.18);
+
+}
+
+
+.halte-documentation-btn:active {
+
+    transform: translateY(0);
+
+}/* =========================================
+   TOMBOL DOKUMENTASI OBSERVASI
+========================================= */
+
+.observation-gallery-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 52px;
+
+    padding: 0 24px;
+
+    margin-left: 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    vertical-align: middle;
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.25s ease;
+
+}
+
+.observation-gallery-btn svg {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+.observation-gallery-btn:hover {
+
+    background: #ffffff;
+
+    border-color: #ffffff;
+
+    color: #102c46;
+
+    transform: translateY(-3px);
+
+}
+
+.observation-gallery-btn:active {
+
+    transform: translateY(0);
+
+}
+
+@media (max-width: 768px) {
+
+    .observation-gallery-btn {
+
+        margin-left: 0;
+
+        margin-top: 12px;
+
+        width: 100%;
+
+    }
+
+}/* =========================================
+   GROUP TOMBOL HALTE OBSERVASI
+========================================= */
+
+.halte-action-group {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 22px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.halte-action-group .halte-button,
+
+.halte-action-group .observation-gallery-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 50px;
+
+    padding: 0 22px;
+
+    margin: 0;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    transition: all 0.25s ease;
+
+}
+
+
+.halte-action-group svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+.halte-action-group .observation-gallery-btn {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+}
+
+
+.halte-action-group .observation-gallery-btn:hover {
+
+    background: #ffffff;
+
+    color: #102c46;
+
+    border-color: #ffffff;
+
+    transform: translateY(-3px);
+
+}
+
+
+@media (max-width: 768px) {
+
+    .halte-action-group {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+    }
+
+    .halte-action-group .halte-button,
+
+    .halte-action-group .observation-gallery-btn {
+
+        width: 100%;
+
+        margin: 0;
+
+    }
+
+}/* =========================================
+   PERBAIKAN LAYOUT HALTE OBSERVASI
+========================================= */
+
+.halte-section .halte-wrapper {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: 55px;
+
+}
+
+.halte-section .halte-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    width: 100%;
+
+}
+
+.halte-section .halte-visual {
+
+    width: 100%;
+
+    min-width: 0;
+
+    position: relative;
+
+}
+
+.halte-section .halte-slider {
+
+    width: 100%;
+
+    height: 480px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+}
+
+.halte-section .halte-slide {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.halte-section .halte-action-group {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 22px;
+
+    margin-bottom: 0;
+
+}
+
+.halte-section .halte-action-group .halte-button,
+.halte-section .halte-action-group .observation-gallery-btn {
+
+    margin: 0;
+
+    min-height: 50px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.halte-section .halte-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 25px;
+
+    width: auto;
+
+}
+
+
+/* RESPONSIVE TABLET DAN HP */
+
+@media (max-width: 1024px) {
+
+    .halte-section .halte-wrapper {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+    .halte-section .halte-slider {
+
+        height: 380px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .halte-section .halte-slider {
+
+        height: 260px;
+
+        border-radius: 16px;
+
+    }
+
+    .halte-section .halte-action-group {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .halte-section .halte-action-group .halte-button,
+    .halte-section .halte-action-group .observation-gallery-btn {
+
+        width: 100%;
+
+    }
+
+}
